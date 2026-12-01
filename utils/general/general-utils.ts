@@ -117,3 +117,30 @@ export function gcd(x: number, y: number): number {
   }
   return gcd(y, x % y);
 }
+
+/**
+ * Groups like elements into sub-lists without reordering.
+ * 
+ * [ 1, 1, 2, 1 ] => [ [ 1, 1, ], [ 2 ], [ 1 ] ]
+ * @param xs Elements to group.
+ * @returns Grouped elements.
+ */
+export function group(xs: any[]): any[][] {
+  const result: any[][] = [];
+  let current: any[] = [];
+
+  for (let x of xs) {
+    if (current.length === 0 || current[0] === x) {
+      current.push(x);
+    } else {
+      result.push(current);
+      current = [x];
+    }
+  }
+
+  if (current.length > 0) {
+    result.push(current);
+  }
+
+  return result;
+}

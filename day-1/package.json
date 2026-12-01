@@ -8,6 +8,6 @@
   "main": "index.js",
   "scripts": {
     "solve": "npx tsx solution/main.ts",
-    "test": "tsx --test solution/tests/**/*.spec.ts"
+    "test": "tsx --test solution/**/*.spec.ts"
   }
 }

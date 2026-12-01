@@ -1,5 +1,5 @@
 import { describe, it } from "node:test";
-import { count, distinct, fold, gcd, product, sum, transpose, zip, zipWith } from "./general-utils";
+import { count, distinct, fold, gcd, group, product, sum, transpose, zip, zipWith } from "./general-utils";
 import { deepEqual, equal } from "node:assert";
 
 describe('General Utils', () => {
@@ -117,6 +117,18 @@ describe('General Utils', () => {
       const result = gcd(24, 18);
 
       equal(result, 6);
+    });
+
+  });
+
+  describe('group', () => {
+
+    it('should group like elements together into sub-lists', () => {
+      const input = [1, 1, 2, 1];
+      const expected = [[1, 1], [2], [1]];
+      const actual = group(input);
+
+      deepEqual(expected, actual);
     });
 
   });
